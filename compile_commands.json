@@ -1,0 +1,82 @@
+[
+  {
+    "directory": "c:/Users/yoimi/迷阵突围",
+    "command": "g++ -std=c++17 -Wall -Wextra -Isrc -c src/core/Code.cpp",
+    "file": "src/core/Code.cpp"
+  },
+  {
+    "directory": "c:/Users/yoimi/迷阵突围",
+    "command": "g++ -std=c++17 -Wall -Wextra -Isrc -c src/core/Cell.cpp",
+    "file": "src/core/Cell.cpp"
+  },
+  {
+    "directory": "c:/Users/yoimi/迷阵突围",
+    "command": "g++ -std=c++17 -Wall -Wextra -Isrc -c src/core/Piece.cpp",
+    "file": "src/core/Piece.cpp"
+  },
+  {
+    "directory": "c:/Users/yoimi/迷阵突围",
+    "command": "g++ -std=c++17 -Wall -Wextra -Isrc -c src/core/Board.cpp",
+    "file": "src/core/Board.cpp"
+  },
+  {
+    "directory": "c:/Users/yoimi/迷阵突围",
+    "command": "g++ -std=c++17 -Wall -Wextra -Isrc -c src/core/ScoreBoard.cpp",
+    "file": "src/core/ScoreBoard.cpp"
+  },
+  {
+    "directory": "c:/Users/yoimi/迷阵突围",
+    "command": "g++ -std=c++17 -Wall -Wextra -Isrc -c src/core/TurnManager.cpp",
+    "file": "src/core/TurnManager.cpp"
+  },
+  {
+    "directory": "c:/Users/yoimi/迷阵突围",
+    "command": "g++ -std=c++17 -Wall -Wextra -Isrc -c src/core/Player.cpp",
+    "file": "src/core/Player.cpp"
+  },
+  {
+    "directory": "c:/Users/yoimi/迷阵突围",
+    "command": "g++ -std=c++17 -Wall -Wextra -Isrc -c src/core/Game.cpp",
+    "file": "src/core/Game.cpp"
+  },
+  {
+    "directory": "c:/Users/yoimi/迷阵突围",
+    "command": "g++ -std=c++17 -Wall -Wextra -Isrc -c src/io/ConfigManager.cpp",
+    "file": "src/io/ConfigManager.cpp"
+  },
+  {
+    "directory": "c:/Users/yoimi/迷阵突围",
+    "command": "g++ -std=c++17 -Wall -Wextra -Isrc -c src/io/SaveManager.cpp",
+    "file": "src/io/SaveManager.cpp"
+  },
+  {
+    "directory": "c:/Users/yoimi/迷阵突围",
+    "command": "g++ -std=c++17 -Wall -Wextra -Isrc -c src/io/RecordManager.cpp",
+    "file": "src/io/RecordManager.cpp"
+  },
+  {
+    "directory": "c:/Users/yoimi/迷阵突围",
+    "command": "g++ -std=c++17 -Wall -Wextra -Isrc -c src/io/ReplayLogger.cpp",
+    "file": "src/io/ReplayLogger.cpp"
+  },
+  {
+    "directory": "c:/Users/yoimi/迷阵突围",
+    "command": "g++ -std=c++17 -Wall -Wextra -Isrc -c src/ai/AIStrategy.cpp",
+    "file": "src/ai/AIStrategy.cpp"
+  },
+  {
+    "directory": "c:/Users/yoimi/迷阵突围",
+    "command": "g++ -std=c++17 -Wall -Wextra -Isrc -c src/view/ConsoleView.cpp",
+    "file": "src/view/ConsoleView.cpp"
+  },
+  {
+    "directory": "c:/Users/yoimi/迷阵突围",
+    "command": "g++ -std=c++17 -Wall -Wextra -Isrc -c src/main.cpp",
+    "file": "src/main.cpp"
+  },
+  {
+    "directory": "c:/Users/yoimi/迷阵突围",
+    "command": "g++ -std=c++17 -Wall -Wextra -Isrc -c tests/test_main.cpp",
+    "file": "tests/test_main.cpp"
+  }
+]

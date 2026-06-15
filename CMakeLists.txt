@@ -1,42 +1,51 @@
 cmake_minimum_required(VERSION 3.16)
-project(MizhenTuwei VERSION 0.1.0 LANGUAGES CXX)
+project(MizhenTuwei VERSION 0.3.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# 核心库：Code / Cell / Piece / Board
-add_library(mizhen_core
+set(MIZHEN_CORE_SOURCES
     src/core/Code.cpp
     src/core/Cell.cpp
     src/core/Piece.cpp
     src/core/Board.cpp
+    src/core/ScoreBoard.cpp
+    src/core/TurnManager.cpp
+    src/core/Player.cpp
+    src/core/Game.cpp
 )
+
+set(MIZHEN_IO_SOURCES
+    src/io/ConfigManager.cpp
+    src/io/SaveManager.cpp
+    src/io/RecordManager.cpp
+    src/io/ReplayLogger.cpp
+)
+
+add_library(mizhen_core ${MIZHEN_CORE_SOURCES} ${MIZHEN_IO_SOURCES})
 target_include_directories(mizhen_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
-# 界面库
-add_library(mizhen_view
-    src/view/ConsoleView.cpp
-)
+add_library(mizhen_ai src/ai/AIStrategy.cpp)
+target_link_libraries(mizhen_ai PUBLIC mizhen_core)
+target_include_directories(mizhen_ai PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+
+add_library(mizhen_view src/view/ConsoleView.cpp)
 target_link_libraries(mizhen_view PUBLIC mizhen_core)
 target_include_directories(mizhen_view PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
-# 主程序：随机盘面演示
 add_executable(mizhen_app src/main.cpp)
-target_link_libraries(mizhen_app PRIVATE mizhen_view)
+target_link_libraries(mizhen_app PRIVATE mizhen_view mizhen_ai)
 
-# 单元测试
 add_executable(mizhen_tests tests/test_main.cpp)
-target_link_libraries(mizhen_tests PRIVATE mizhen_core)
+target_link_libraries(mizhen_tests PRIVATE mizhen_core mizhen_ai)
 
 if(MSVC)
-    target_compile_options(mizhen_core PRIVATE /W4 /utf-8)
-    target_compile_options(mizhen_view PRIVATE /W4 /utf-8)
-    target_compile_options(mizhen_app PRIVATE /W4 /utf-8)
-    target_compile_options(mizhen_tests PRIVATE /W4 /utf-8)
+    foreach(target mizhen_core mizhen_ai mizhen_view mizhen_app mizhen_tests)
+        target_compile_options(${target} PRIVATE /W4 /utf-8)
+    endforeach()
 else()
-    target_compile_options(mizhen_core PRIVATE -Wall -Wextra -pedantic)
-    target_compile_options(mizhen_view PRIVATE -Wall -Wextra -pedantic)
-    target_compile_options(mizhen_app PRIVATE -Wall -Wextra -pedantic)
-    target_compile_options(mizhen_tests PRIVATE -Wall -Wextra -pedantic)
+    foreach(target mizhen_core mizhen_ai mizhen_view mizhen_app mizhen_tests)
+        target_compile_options(${target} PRIVATE -Wall -Wextra -pedantic)
+    endforeach()
 endif()

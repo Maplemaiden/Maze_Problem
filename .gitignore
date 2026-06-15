@@ -22,3 +22,8 @@ Makefile
 temp_docx.zip
 docx_extract/
 document_raw.xml
+build_err*.txt
+template_text.txt
+docs/template_outline.txt
+~$*
+.cache/
